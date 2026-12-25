@@ -1,0 +1,13 @@
+question,answer,query
+1,"316,981",SELECT COUNT(*) FROM cleaned_delivered_orders;
+2,"Bengaluru: ₹32,123,771.74; Mumbai: ₹29,164,027.49; Gurugram: ₹17,017,372.66; Hyderabad: ₹16,815,852.52","SELECT city, SUM(gmv)-SUM(refunded_gmv_positive) AS net_gmv FROM cleaned_delivered_orders WHERE created_at_ist >= '2026-09-28 00:00:00+05:30' GROUP BY city ORDER BY net_gmv DESC;"
+3,16.89%,SELECT 100.0*SUM(CASE WHEN is_night THEN 1 ELSE 0 END)/COUNT(*) FROM post_launch_delivered_orders;
+4,Day: ₹575.30; Night: ₹475.08,"SELECT CASE WHEN is_night THEN 'Night' ELSE 'Day' END, AVG(gmv) FROM post_launch_delivered_orders GROUP BY 1;"
+5,Day: 66.58%; Night: 80.31%,"SELECT CASE WHEN is_night=1 THEN 'Night' ELSE 'Day' END AS hour_band, 100.0*AVG(CASE WHEN delivered_minutes <= promised_minutes THEN 1 ELSE 0 END) FROM cleaned_delivered_orders WHERE created_at_ist >= '2026-09-28 00:00:00+05:30' GROUP BY is_night;"
+6,Night: ₹-24.36/order; Day: ₹94.88/order,SELECT (SUM(variable_contribution_before_store)-CASE WHEN is_night=1 THEN (SELECT SUM(fixed_cost) FROM store_nights) ELSE 0 END)/COUNT(*) FROM post_launch_costed_orders GROUP BY is_night;
+7,Hyderabad: ₹-54.67/night order,"WITH city_night AS (SELECT city, COUNT(*) n, SUM(variable_contribution_before_store) v FROM post_launch_costed_orders WHERE is_night=1 GROUP BY city), city_fixed AS (SELECT city, SUM(fixed_cost) f FROM store_nights GROUP BY city) SELECT city, (v-COALESCE(f,0))/n FROM city_night LEFT JOIN city_fixed USING(city) ORDER BY 2 LIMIT 1;"
+8,85.72%,"WITH n AS (SELECT customer_id, COUNT(*) c FROM post_launch_delivered_orders WHERE is_night=1 GROUP BY customer_id) SELECT 100.0*AVG(CASE WHEN c>=2 THEN 1.0 ELSE 0 END) FROM n;"
+9,Day: 1.81%; Night: 2.72%,"SELECT CASE WHEN is_night=1 THEN 'Night' ELSE 'Day' END AS hour_band, 100.0*SUM(refunded_gmv_positive)/SUM(gmv) FROM cleaned_delivered_orders WHERE created_at_ist >= '2026-09-28 00:00:00+05:30' GROUP BY is_night;"
+10,"3,702",SELECT COUNT(*)-COUNT(DISTINCT order_id) FROM raw_orders;
+11,"102,224",SELECT COUNT(*) FROM raw_orders WHERE created_at LIKE '%Z';
+12,Free delivery: 0.7467; Control: 0.6501; Lift: 14.85%,"WITH n AS (SELECT customer_id, COUNT(*) AS night_orders FROM post_launch_costed_orders WHERE is_night=1 GROUP BY customer_id) SELECT a.experiment_group, SUM(COALESCE(n.night_orders,0))*1.0/COUNT(DISTINCT a.customer_id) AS night_orders_per_assigned_user FROM experiment_assignment a LEFT JOIN n USING(customer_id) GROUP BY a.experiment_group;"

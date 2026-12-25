@@ -1,0 +1,17 @@
+step,rows,action
+Raw order rows,340249.0,Input
+Distinct city labels before,13.0,Raw city spellings
+City rows standardized,102359.0,Mapped aliases/case/whitespace to canonical city
+Distinct city labels after,4.0,Canonical city labels
+UTC-stamped raw timestamps,102224.0,Converted from UTC to Asia/Kolkata (IST)
+Naive app timestamps treated as IST,238025.0,Localized to Asia/Kolkata without shifting wall-clock time
+Timestamp parse,0.0,Dropped unparseable timestamps; UTC converted to IST and naive app times localized as IST
+Duplicate raw order rows,3702.0,Kept one record per order_id across all statuses
+Test rows in raw data,917.0,Raw count before deduplication
+Test rows after deduplication,900.0,Test rows excluded from delivered analysis
+Delivered rows before test removal,317851.0,Delivered rows after deduplication
+Cancelled rows,8691.0,Excluded; only delivered orders are analyzed
+Refund rows,10005.0,Retained separately as negative GMV and linked to original order_id
+Refunded GMV (absolute INR),3374553.45,Refund GMV amount; allocated to original order city and IST day/night band
+Test delivered orders removed,870.0,Removed test orders from delivered analysis
+Clean delivered orders,316981.0,"Delivered, non-test, unique order IDs"
