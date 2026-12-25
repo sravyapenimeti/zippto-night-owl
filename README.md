@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Zippto Night Owl — Data Analyst (Gen AI) Build
 
 End-to-end analytics project for evaluating whether midnight–4 AM grocery orders are profitable and whether free delivery changes customer behavior.
@@ -84,3 +85,6 @@ git push -u origin main
 ```
 
 Make the repository public in GitHub repository Settings → General → Change repository visibility.
+=======
+# zippto-night-owl
+>>>>>>> 2fce166f79a5c3cbfec69096b6b42f889dc0d805
